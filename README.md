@@ -41,7 +41,7 @@ Heart-Disease-Prediction/
 1. Clone the repository:
 
    ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
+   git clone https://github.com/ishikadharpure0523-ship-it/heart-disease-prediction.git
    ```
 
 2. Open the project directory:
