@@ -2,31 +2,86 @@
 
 ## Overview
 
-This project is an educational machine learning application that uses a Support Vector Machine (SVM) classifier to predict the positive or negative class associated with heart disease based on selected health-related input features.
+This project uses machine learning to classify heart disease cases using health-related features. It includes data cleaning, exploratory data analysis (EDA), model training and evaluation, and an interactive web application built with Streamlit.
 
-The application is built using Python, Pandas, Scikit-learn, Joblib, and Streamlit.
+A Support Vector Machine (SVM) classifier is used in the web application to generate predictions from user-provided inputs.
+
+**Note:** This is an educational project, not a clinically validated diagnostic system.
 
 ## Features
 
-- Interactive Streamlit user interface
-- Input fields for demographic and heart-related measurements
-- Saved SVM classification model
-- Feature scaling using a saved scaler
-- One-hot encoded categorical input features
-- Prediction results displayed through a simple interface
+- Exploratory data analysis and data visualization
+- Handling missing values
+- One-hot encoding of categorical features
+- Feature scaling using StandardScaler
+- Training and comparison of five classification algorithms
+- Model evaluation using accuracy and F1-score
+- Interactive Streamlit application
+- Saved model and preprocessing artifacts
 
-## Technology Stack
+## Technologies Used
 
-- **Python** — Core programming language
-- **Pandas** — Input data preparation
-- **Scikit-learn** — Machine learning and preprocessing
-- **Joblib** — Saving and loading trained model artifacts
-- **Streamlit** — Web application frontend
+- Python
+- Pandas and NumPy
+- Matplotlib and Seaborn
+- Scikit-learn
+- Joblib
+- Streamlit
+- Jupyter Notebook
+
+## Dataset
+
+The project uses `heart.csv`, which contains 918 records and 12 columns.
+
+The dataset includes features such as:
+
+- Age and sex
+- Chest pain type
+- Resting blood pressure
+- Cholesterol
+- Fasting blood sugar
+- Resting ECG
+- Maximum heart rate
+- Exercise-induced angina
+- Oldpeak
+- ST slope
+- Heart disease classification (`HeartDisease`)
+
+The notebook checks for missing values and fills missing `RestingBP` values using the column mean.
+
+## Machine Learning Workflow
+
+1. Load the dataset.
+2. Explore the data using descriptive statistics and visualizations.
+3. Check for duplicates and missing values.
+4. Handle missing values.
+5. Encode categorical features using one-hot encoding.
+6. Separate the input features and target variable.
+7. Split the data into training and testing sets.
+8. Scale the features using StandardScaler.
+9. Train and compare five classification models.
+10. Evaluate the models using accuracy and F1-score.
+11. Save the SVM model, scaler, and feature-column list.
+12. Use the saved artifacts in the Streamlit application.
+
+## Models Compared
+
+The notebook implements the following classifiers:
+
+1. Logistic Regression
+2. K-Nearest Neighbors (KNN)
+3. Gaussian Naive Bayes
+4. Decision Tree
+5. Support Vector Machine (SVM)
+
+The models are evaluated using accuracy and F1-score. The SVM model is used by the Streamlit application.
 
 ## Project Structure
 
 ```text
-Heart-Disease-Prediction/
+heart-disease-prediction/
+├── HeartDisease.ipynb
+├── heart.csv
 ├── app.py
 ├── SVM_heart.pkl
 ├── scaler.pkl
@@ -38,46 +93,63 @@ Heart-Disease-Prediction/
 
 ## Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the repository
 
-   ```bash
-   git clone https://github.com/ishikadharpure0523-ship-it/heart-disease-prediction.git
-   ```
+```bash
+git clone https://github.com/ishikadharpure0523-ship-it/heart-disease-prediction
+```
 
-2. Open the project directory:
+### 2. Open the project directory
 
-   ```bash
-   cd Heart-Disease-Prediction
-   ```
+```bash
+cd heart-disease-prediction
+```
 
-3. Create and activate a virtual environment (recommended).
+### 3. Create a virtual environment (recommended)
 
-4. Install the required packages:
+```bash
+python -m venv venv
+```
 
-   ```bash
-   pip install -r requirements.txt
-   ```
+Activate it on Windows:
 
-5. Run the Streamlit application:
+```bash
+venv\Scripts\activate
+```
 
-   ```bash
-   streamlit run app.py
-   ```
+### 4. Install the dependencies
 
-6. Open the local URL displayed in the terminal.
+```bash
+pip install -r requirements.txt
+```
 
-## How It Works
+### 5. Run the Streamlit application
 
-1. The user enters the required health-related details.
-2. The application prepares the input in a Pandas DataFrame.
-3. Categorical features are represented using the same one-hot encoded column structure expected by the trained model.
-4. The saved scaler transforms the input features.
-5. The trained SVM model generates a classification.
-6. The application displays the predicted class.
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in the terminal.
+
+## Running the Notebook
+
+Open `HeartDisease.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab.
+
+Keep `heart.csv` in the same directory as the notebook when running it locally, and ensure the dataset path in the notebook points to that file.
+
+Run the cells in order to perform data analysis, preprocessing, model evaluation, and model saving.
+
+## Saved Model Files
+
+- `SVM_heart.pkl`: Trained SVM classification model.
+- `scaler.pkl`: Fitted feature scaler.
+- `columns.pkl`: Expected feature names and ordering.
+
+These files must correspond to the same training pipeline and feature columns used by `app.py`.
 
 ## Disclaimer
 
-This project was developed for educational and machine learning practice purposes. Its output is not a medical diagnosis, and the model has not been established as a clinically validated diagnostic tool. Consult a qualified healthcare professional for medical advice.
+This project is intended for educational purposes and machine learning practice only. Its predictions are not medical diagnoses and must not be used to make healthcare or treatment decisions. Consult a qualified healthcare professional for medical advice.
 
 ## Author
 
